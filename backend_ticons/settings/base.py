@@ -23,7 +23,7 @@ DJANGO_APPS = [
     'django.contrib.staticfiles',
 ]
 
-LOCAL_APPS = []
+LOCAL_APPS = ["clients.apps.ClientsConfig"]
 
 THIRD_APPS = ['rest_framework',
               'django_filters',
