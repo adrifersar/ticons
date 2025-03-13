@@ -15,6 +15,22 @@ class CurrencyViewSet(viewsets.ModelViewSet):
     queryset = Currency.objects.all()
     serializer_class = CurrencySerializers
 
+    def destroy(self, request, *args, **kwargs):
+        instance = self.get_object()
+
+        # Verifica si hay clientes asociados a una moneda
+        client_exists = Client.objects.filter(currency=instance).exists()
+
+        if client_exists:
+            return Response(
+                {"detail": "No se puede eliminar la moneda porque tiene clientes asociados."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        # Si no hay clientes asociados, permite la eliminación
+        self.perform_destroy(instance)
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
 
 class BankViewSet(viewsets.ModelViewSet):
     queryset = Bank.objects.all()
