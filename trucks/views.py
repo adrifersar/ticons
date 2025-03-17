@@ -5,6 +5,23 @@ from trucks.models import TypeTruck, Truck, TypeDischarge
 from trucks.serializers import TruckSerializers, TypeTruckSerializers, TypeDischargeSerializers
 
 
+def check_truck_association(instance, truck_filter):
+    class_name_mapping = {
+        "TypeDischarge": "el tipo de descarga",
+        "TypeTruck": "el tipo de camión",
+    }
+    class_name_lower = instance.__class__.__name__
+    # Se agrega un valor por defecto en caso de que no exista en el diccionario.
+    readable_name = class_name_mapping.get(class_name_lower, class_name_lower.lower())
+    truck_exists = Truck.objects.filter(**truck_filter).exists()
+    if truck_exists:
+        return Response(
+            {"detail": f"No se puede eliminar {readable_name} porque tiene camiones asociados."},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+    return None
+
+
 class TruckViewSets(viewsets.ModelViewSet):
     queryset = Truck.objects.all()
     serializer_class = TruckSerializers
@@ -16,17 +33,9 @@ class TypeDischargeViewSets(viewsets.ModelViewSet):
 
     def destroy(self, request, *args, **kwargs):
         instance = self.get_object()
-
-        # Verifica si hay camiones asociados a un tipo de descarga
-        truck_exists = Truck.objects.filter(type_discharge=instance).exists()
-
-        if truck_exists:
-            return Response(
-                {"detail": "No se puede eliminar el tipo de descarga porque tiene camiones asociados."},
-                status=status.HTTP_400_BAD_REQUEST,
-            )
-
-        # Si no hay tipos de descarga, permite la eliminación
+        response = check_truck_association(instance, {"type_discharge": instance})
+        if response:
+            return response
         self.perform_destroy(instance)
         return Response(status=status.HTTP_204_NO_CONTENT)
 
@@ -37,16 +46,8 @@ class TypeTruckViewSets(viewsets.ModelViewSet):
 
     def destroy(self, request, *args, **kwargs):
         instance = self.get_object()
-
-        # Verifica si hay camiones asociados a un tipo de descarga
-        truck_exists = Truck.objects.filter(type_truck=instance).exists()
-
-        if truck_exists:
-            return Response(
-                {"detail": "No se puede eliminar el tipo de camión porque tiene camiones asociados."},
-                status=status.HTTP_400_BAD_REQUEST,
-            )
-
-        # Si no hay tipos de camiones asociados, permite la eliminación
+        response = check_truck_association(instance, {"type_truck": instance})
+        if response:
+            return response
         self.perform_destroy(instance)
         return Response(status=status.HTTP_204_NO_CONTENT)

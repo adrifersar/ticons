@@ -6,6 +6,23 @@ from clients.serializers import ClientSerializers, CurrencySerializers, BankSeri
 from django.shortcuts import get_object_or_404
 
 
+def check_client_association(instance, truck_filter):
+    class_name_mapping = {
+        "Bank": "el banco",
+        "Currency": "la moneda",
+    }
+    class_name_lower = instance.__class__.__name__
+    # Se agrega un valor por defecto en caso de que no exista en el diccionario.
+    readable_name = class_name_mapping.get(class_name_lower, class_name_lower.lower())
+    clients_exists = Client.objects.filter(**truck_filter).exists()
+    if clients_exists:
+        return Response(
+            {"detail": f"No se puede eliminar {readable_name} porque tiene clientes asociados."},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+    return None
+
+
 class ClientViewSets(viewsets.ModelViewSet):
     queryset = Client.objects.all()
     serializer_class = ClientSerializers
@@ -17,17 +34,9 @@ class CurrencyViewSet(viewsets.ModelViewSet):
 
     def destroy(self, request, *args, **kwargs):
         instance = self.get_object()
-
-        # Verifica si hay clientes asociados a una moneda
-        client_exists = Client.objects.filter(currency=instance).exists()
-
-        if client_exists:
-            return Response(
-                {"detail": "No se puede eliminar la moneda porque tiene clientes asociados."},
-                status=status.HTTP_400_BAD_REQUEST,
-            )
-
-        # Si no hay clientes asociados, permite la eliminación
+        response = check_client_association(instance, {"currency": instance})
+        if response:
+            return response
         self.perform_destroy(instance)
         return Response(status=status.HTTP_204_NO_CONTENT)
 
@@ -36,19 +45,10 @@ class BankViewSet(viewsets.ModelViewSet):
     queryset = Bank.objects.all()
     serializer_class = BankSerializers
 
-
     def destroy(self, request, *args, **kwargs):
         instance = self.get_object()
-
-        # Verifica si hay clientes asociados al banco
-        client_exists = Client.objects.filter(bank=instance).exists()
-
-        if client_exists:
-            return Response(
-                {"detail": "No se puede eliminar el banco porque tiene clientes asociados."},
-                status=status.HTTP_400_BAD_REQUEST,
-            )
-
-        # Si no hay clientes asociados, permite la eliminación
+        response = check_client_association(instance, {"bank": instance})
+        if response:
+            return response
         self.perform_destroy(instance)
         return Response(status=status.HTTP_204_NO_CONTENT)
