@@ -6,7 +6,7 @@ from ..factories import TruckFactory, TypeTruckFactory, TypeDischargeFactory
 from ..serializers import TruckSerializers
 
 
-class TypeTruckAPITests(APITestCase):
+class TruckAPITests(APITestCase):
 
     def test_list_truck(self):
         TruckFactory.create_batch(4)

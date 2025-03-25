@@ -6,7 +6,7 @@ from ..factories import TypeDischargeFactory
 from ..serializers import TypeDischargeSerializers
 
 
-class TypeTruckAPITests(APITestCase):
+class TypeDischargeAPITests(APITestCase):
 
     def test_list_type_discharge(self):
         TypeDischargeFactory.create_batch(4)
