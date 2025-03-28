@@ -1,7 +1,7 @@
 from django.urls import path, include
 from rest_framework import routers
 
-from clients.views import ClientViewSets, CurrencyViewSet, BankViewSet
+from apps.clients.views import ClientViewSets, CurrencyViewSet, BankViewSet
 
 router = routers.DefaultRouter(trailing_slash=False)
 

@@ -1,8 +1,8 @@
 from rest_framework import viewsets
 from rest_framework.response import Response
 from rest_framework import status
-from trucks.models import TypeTruck, Truck, TypeDischarge
-from trucks.serializers import TruckSerializers, TypeTruckSerializers, TypeDischargeSerializers
+from apps.trucks.models import TypeTruck, Truck, TypeDischarge
+from apps.trucks.serializers import TruckSerializers, TypeTruckSerializers, TypeDischargeSerializers
 
 
 def check_truck_association(instance, truck_filter):

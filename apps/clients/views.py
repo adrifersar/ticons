@@ -1,9 +1,8 @@
 from rest_framework import viewsets
 from rest_framework.response import Response
 from rest_framework import status
-from clients.models import Client, Bank, Currency
-from clients.serializers import ClientSerializers, CurrencySerializers, BankSerializers
-from django.shortcuts import get_object_or_404
+from apps.clients.models import Client, Bank, Currency
+from apps.clients.serializers import ClientSerializers, CurrencySerializers, BankSerializers
 
 
 def check_client_association(instance, truck_filter):
