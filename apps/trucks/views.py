@@ -1,3 +1,4 @@
+from drf_spectacular.utils import extend_schema
 from rest_framework import viewsets
 from rest_framework.response import Response
 from rest_framework import status
@@ -22,11 +23,13 @@ def check_truck_association(instance, truck_filter):
     return None
 
 
+@extend_schema(tags=['Truck'])
 class TruckViewSets(viewsets.ModelViewSet):
     queryset = Truck.objects.all()
     serializer_class = TruckSerializers
 
 
+@extend_schema(tags=['Type Discharge'])
 class TypeDischargeViewSets(viewsets.ModelViewSet):
     queryset = TypeDischarge.objects.all()
     serializer_class = TypeDischargeSerializers
@@ -40,6 +43,7 @@ class TypeDischargeViewSets(viewsets.ModelViewSet):
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
+@extend_schema(tags=['Type Truck'])
 class TypeTruckViewSets(viewsets.ModelViewSet):
     queryset = TypeTruck.objects.all()
     serializer_class = TypeTruckSerializers

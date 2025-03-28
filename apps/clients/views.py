@@ -3,6 +3,7 @@ from rest_framework.response import Response
 from rest_framework import status
 from apps.clients.models import Client, Bank, Currency
 from apps.clients.serializers import ClientSerializers, CurrencySerializers, BankSerializers
+from drf_spectacular.utils import extend_schema
 
 
 def check_client_association(instance, truck_filter):
@@ -22,11 +23,13 @@ def check_client_association(instance, truck_filter):
     return None
 
 
+@extend_schema(tags=['Clients'])
 class ClientViewSets(viewsets.ModelViewSet):
     queryset = Client.objects.all()
     serializer_class = ClientSerializers
 
 
+@extend_schema(tags=['Currency'])
 class CurrencyViewSet(viewsets.ModelViewSet):
     queryset = Currency.objects.all()
     serializer_class = CurrencySerializers
@@ -40,6 +43,7 @@ class CurrencyViewSet(viewsets.ModelViewSet):
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
+@extend_schema(tags=['Bank'])
 class BankViewSet(viewsets.ModelViewSet):
     queryset = Bank.objects.all()
     serializer_class = BankSerializers
