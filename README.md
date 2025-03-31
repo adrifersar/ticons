@@ -53,3 +53,13 @@ variables de entorno necesarias para la ejecución de la aplicación.
 
 * `python manage.py runserver`
 
+## Pruebas de API con APITestCase
+
+Este proyecto utiliza `APITestCase` de Django REST Framework para las pruebas de API.
+
+#### Ejecución de Pruebas
+
+Para ejecutar las pruebas de API, utiliza el siguiente comando:
+
+```bash
+python manage.py test
