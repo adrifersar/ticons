@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from trucks.models import TypeTruck, TypeDischarge, Truck
+from apps.trucks.models import TypeTruck, TypeDischarge, Truck
 
 
 class TypeTruckSerializers(serializers.ModelSerializer):

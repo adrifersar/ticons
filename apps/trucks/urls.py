@@ -1,7 +1,7 @@
 from django.urls import path, include
 from rest_framework import routers
 
-from trucks.views import TypeTruckViewSets, TypeDischargeViewSets, TruckViewSets
+from apps.trucks.views import TypeTruckViewSets, TypeDischargeViewSets, TruckViewSets
 
 router = routers.DefaultRouter(trailing_slash=False)
 
