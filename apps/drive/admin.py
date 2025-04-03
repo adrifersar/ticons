@@ -1,3 +1,4 @@
 from django.contrib import admin
+from apps.drive.models import Drive
 
-# Register your models here.
+admin.site.register(Drive)
