@@ -30,7 +30,7 @@ class TruckAPITests(APITestCase):
         self.assertEqual(truck.registration, data.registration)
         self.assertEqual(truck.tara, data.tara)
         self.assertEqual(truck.is_active, data.is_active)
-        self.assertEqual(truck.is_propietary, data.is_propietary)
+        self.assertEqual(truck.is_proprietary, data.is_proprietary)
         self.assertEqual(truck.type_truck.id, data.type_truck.id)
         self.assertEqual(truck.type_discharge.id, data.type_discharge.id)
 
