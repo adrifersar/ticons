@@ -1,0 +1,10 @@
+    [run]
+    source = D:\app\ticons\apps
+
+    [report]
+    exclude_lines =
+        if __name__ == .__main__.:
+        pragma: no cover
+
+    [html]
+    directory = htmlcov
